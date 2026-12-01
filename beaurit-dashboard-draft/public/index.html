@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>뷰릿 2027 매출 트래킹</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+html, body { margin: 0; padding: 0; background: #F8FAFC; }
+.bt .dash-select { padding: 0 32px 0 12px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236B7280' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.dash-skeleton { color: transparent !important; background: linear-gradient(90deg, #EEF2F7 25%, #F8FAFC 50%, #EEF2F7 75%); background-size: 200% 100%; animation: dash-sk 1.2s linear infinite; border-radius: 6px; }
+.ins.dash-skeleton { color: inherit !important; }
+@keyframes dash-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+<style>
+#dash-root { --dash-gutter: 0; }
+.bt { --g: #2563EB; --g9: #FFFFFF; --g8: #FFFFFF; --g7: #E5E7EB; --g6: #D1D5DB; --g5: #6B7280; --g4: #6B7280; --g3: #374151; --err: #DC2626; --ok: #16A34A; --red: #DC2626; --soft: #F8FAFC; --blue-soft: #EFF6FF;
+  background: #FFFFFF; color: #111827; font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 15px; line-height: 1.7; padding: 32px; -webkit-font-smoothing: antialiased; }
+.bt * { box-sizing: border-box; }
+.bt .num { font-variant-numeric: tabular-nums; }
+.bt .kicker { font-size: 13px; font-weight: 600; color: var(--g4); margin: 0 0 8px; }
+.bt h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+.bt .lead { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--g3); max-width: 880px; }
+.bt .lead b { color: #111827; font-weight: 700; }
+.bt .banner { margin: 20px 0 0; padding: 12px 16px; border: 1px solid var(--g7); border-radius: 8px; background: var(--soft); font-size: 13px; line-height: 1.6; color: var(--g4); }
+.bt .banner b { color: #111827; margin-right: 6px; }
+.bt .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0 0 16px; border-bottom: 1px solid var(--g7); }
+.bt .tab { padding: 10px 14px; border: 0; border-radius: 8px; background: transparent; color: var(--g5); font: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; }
+.bt .tab:hover { color: #111827; background: var(--g7); }
+.bt .tab[aria-selected="true"] { background: var(--blue-soft); color: #1D4ED8; box-shadow: inset 0 -2px 0 var(--g); }
+.bt .filters { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; padding: 16px 0; background: #FFFFFF; border-bottom: 1px solid var(--g7); align-items: end; }
+.bt .filters[hidden] { display: none; }
+.bt .filters label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--g4); }
+.bt .dash-select { height: 40px; border: 1px solid var(--g6); border-radius: 8px; background-color: #FFFFFF; color: #111827; font: inherit; font-size: 14px; }
+.bt .dash-select:hover { border-color: var(--g4); }
+.bt .dash-select:focus { border-color: var(--g); outline: none; }
+.bt .btn-ghost { height: 40px; padding: 0 16px; border: 1px solid var(--g6); border-radius: 8px; background: #FFFFFF; color: #111827; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.bt .btn-ghost:hover { border-color: #111827; }
+.bt .btn-ghost.link { display: inline-flex; align-items: center; text-decoration: none; }
+.bt .btn-primary { height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--g); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.bt .btn-primary:hover { background: #1D4ED8; }
+.bt .btn-primary:disabled { background: #93C5FD; cursor: wait; }
+.bt .tg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid #BFDBFE; border-radius: 12px; background: var(--blue-soft); }
+.bt .tg-status { font-size: 13px; color: var(--g5); }
+.bt .tg-status.is-ok { color: #1D4ED8; }
+.bt .tg-status.is-err { color: var(--red); }
+.bt .filter-note { grid-column: 1 / -1; margin: 0; font-size: 12px; color: var(--g5); }
+.bt section { padding: 36px 0 0; }
+.bt h2 { margin: 0; font-size: clamp(20px, 2.2vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+.bt .sub { margin: 8px 0 0; color: var(--g4); font-size: 14px; }
+.bt .sub b { color: #111827; }
+.bt h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.bt .cap { margin: 0 0 16px; font-size: 13px; color: var(--g5); line-height: 1.6; }
+.bt .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0 0; }
+.bt .tile { background: var(--g8); border: 1px solid var(--g7); border-radius: 12px; padding: 20px 24px; min-height: 128px; }
+.bt .tile .lab { font-size: 13px; color: #4B5563; font-weight: 600; margin: 0 0 12px; }
+.bt .tile .val { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 31px; }
+.bt .tile .val.hl { color: var(--g); }
+.bt .tile .foot { margin: 12px 0 0; font-size: 12px; color: var(--g5); line-height: 1.5; }
+.bt .card { background: var(--g8); border: 1px solid var(--g7); border-radius: 12px; padding: 24px; margin: 16px 0 0; }
+.bt .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.bt .card-head label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--g4); }
+.bt .chart { position: relative; width: 100%; min-height: 280px; margin: 16px 0 0; }
+.bt .chart.sm { min-height: 170px; }
+.bt .chart svg { display: block; overflow: visible; }
+.bt .chart text { font-size: 11px; fill: var(--g4); }
+.bt .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 0; font-size: 12px; color: var(--g4); }
+.bt .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.bt .legend .dash::before { height: 0; border-top: 2px dashed var(--c); width: 14px; vertical-align: 3px; background: none; }
+.bt .tip { position: absolute; pointer-events: none; z-index: 3; padding: 8px 12px; border: 1px solid var(--g6); border-radius: 8px; background: var(--g9); box-shadow: 0 6px 16px rgba(15, 23, 42, .10); font-size: 12px; line-height: 1.6; color: var(--g3); white-space: nowrap; }
+.bt .tip b { color: #111827; }
+.bt .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.bt .grid2 > .card { margin: 16px 0 0; }
+.bt .tw { overflow-x: auto; margin: 16px 0 0; }
+.bt table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bt th { text-align: left; font-size: 12px; font-weight: 600; color: var(--g4); padding: 10px 12px; border-bottom: 1px solid var(--g6); background: var(--soft); white-space: nowrap; }
+.bt td { padding: 12px; border-bottom: 1px solid var(--g7); color: var(--g3); white-space: nowrap; }
+.bt td.r, .bt th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.bt tr.lv0 td { color: #111827; font-weight: 700; }
+.bt .tree-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.bt .tree-btn .car { display: inline-block; width: 14px; color: var(--g5); }
+.bt .tree-btn[aria-expanded="true"] .car { color: var(--g); }
+.bt .bar-in { display: inline-block; height: 6px; background: #BFDBFE; vertical-align: middle; margin-right: 8px; }
+.bt .muted { color: var(--g5); }
+.bt .errbox { padding: 16px; border: 1px solid var(--err); border-radius: 8px; color: var(--err); font-size: 13px; }
+.bt .defs td { white-space: normal; vertical-align: top; line-height: 1.6; }
+.bt .defs td:first-child { color: #111827; font-weight: 600; white-space: nowrap; }
+.bt .pill { display: inline-block; padding: 1px 6px; border: 1px solid var(--g6); border-radius: 4px; font-size: 11px; color: var(--g4); margin-left: 6px; }
+.bt .annual { margin: 20px 0 0; }
+.bt .ann-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bt .ann-head .cap { margin: 4px 0 0; }
+.bt .ann-pct { font-size: 36px; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--g); font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
+.bt .ann-bar { margin: 28px 0 0; min-height: 40px; }
+.bt .ann-track { position: relative; height: 14px; border-radius: 7px; background: #EEF2F7; }
+.bt .ann-fill { height: 100%; border-radius: 7px; }
+.bt .ann-mark { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--red); }
+.bt .ann-mark-lab { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); margin-bottom: 2px; font-size: 11px; color: var(--red); white-space: nowrap; }
+.bt .ann-ticks { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 11px; color: var(--g5); }
+.bt .ann-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--g7); }
+.bt .ann-stats dt { font-size: 12px; color: var(--g5); }
+.bt .ann-stats dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: #111827; font-variant-numeric: tabular-nums; }
+.bt tr.pd-row { cursor: pointer; }
+.bt tr.pd-row:hover td { background: var(--soft); }
+.bt tr.pd-row.is-sel td { background: var(--blue-soft); color: #1D4ED8; font-weight: 600; }
+.bt tr.pd-total td { color: #111827; font-weight: 700; border-top: 1px solid var(--g6); background: var(--soft); }
+.bt .fn-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
+.bt .fn-controls label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--g4); min-width: 160px; }
+.bt .fn-note { margin: 16px 0 0; padding: 10px 14px; border-left: 3px solid var(--red); background: #FEF2F2; font-size: 13px; color: #991B1B; border-radius: 0 8px 8px 0; }
+.bt .fn-list { margin: 8px 0 0; }
+.bt .fn-row { display: grid; grid-template-columns: minmax(120px, 1.3fr) minmax(60px, 2fr) 72px 92px 76px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--g7); font-size: 13px; }
+.bt .fn-row.fn-headrow { font-size: 11px; color: var(--g5); padding: 6px 0; border-bottom: 1px solid var(--g6); }
+.bt .fn-row .r { text-align: right; }
+.bt .fn-lab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.bt .fn-lab b { font-weight: 600; color: #111827; }
+.bt .fn-lab small { font-size: 11px; color: var(--g5); }
+.bt .fn-prov { font-style: normal; font-size: 10px; color: #92400E; background: #FEF3C7; border-radius: 4px; padding: 1px 5px; }
+.bt .fn-barw { display: block; height: 10px; background: #F1F5F9; border-radius: 5px; overflow: hidden; }
+.bt .fn-bar { display: block; height: 100%; border-radius: 5px; }
+.bt .rp-note { margin: 16px 0 0; padding: 10px 14px; border-left: 3px solid var(--g); background: var(--blue-soft); font-size: 13px; color: #1E3A8A; border-radius: 0 8px 8px 0; }
+.bt tr.rp-mrow { cursor: pointer; }
+.bt tr.rp-mrow:hover td:first-child { color: #1D4ED8; }
+.bt tr.is-sel td:first-child { color: #1D4ED8; font-weight: 700; }
+.bt td.rp-diag { box-shadow: inset 0 0 0 1px var(--g6); color: var(--g5); }
+.bt td.rp-best { box-shadow: inset 0 0 0 2px var(--g); color: #1E3A8A; font-weight: 700; }
+.bt .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.bt .brand-mark { font-size: 20px; font-weight: 800; letter-spacing: .18em; color: #111827; }
+.bt .brand-tag { font-size: 12px; color: var(--g5); letter-spacing: .02em; padding-left: 12px; border-left: 1px solid var(--g6); }
+.bt .ov-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bt .ov-head .cap { margin: 4px 0 0; }
+.bt .ov-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #F3F4F6; color: #374151; white-space: nowrap; }
+.bt .ov-badge.sm { font-size: 12px; padding: 2px 10px; }
+.bt .ov-badge.is-ok { background: #DBEAFE; color: #1D4ED8; }
+.bt .ov-badge.is-warn { background: #FEF3C7; color: #92400E; }
+.bt .ov-badge.is-bad { background: #FEE2E2; color: #B91C1C; }
+.bt .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0 0; }
+.bt .ov-grid > div { padding: 16px; border-radius: 10px; background: var(--soft); }
+.bt .ov-grid dt { font-size: 12px; color: var(--g5); }
+.bt .ov-grid dd { margin: 6px 0; font-size: 22px; font-weight: 700; color: #111827; font-variant-numeric: tabular-nums; }
+.bt .ov-grid small { font-size: 12px; color: var(--g5); line-height: 1.5; display: block; }
+.bt .ov-gapbox { margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--g7); }
+.bt .ov-gaptitle { margin: 0; font-size: 14px; color: #374151; }
+.bt .ov-gaptitle b { font-size: 18px; margin-left: 6px; }
+.bt .ov-gapbox ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--g5); }
+.bt .ov-gapbox li b { color: #111827; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.bt .dg-eng b { display: block; color: #111827; }
+.bt .dg-eng small, .bt .dg-basis { display: block; font-size: 11px; color: var(--g5); font-weight: 400; }
+.bt td.dg-act { white-space: normal; min-width: 220px; color: #111827; }
+.bt .dg-link { display: block; margin: 0 0 4px; padding: 0; border: 0; background: none; color: #1D4ED8; font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+/* 고정 헤더 · 본문 영역 */
+.bt { padding: 0; background: var(--soft); }
+.bt .appbar { position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid var(--g7); box-shadow: 0 4px 12px rgba(15, 23, 42, .06); padding: 16px 32px 0; }
+.bt .appbar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.bt .appbar .brand { margin: 0 0 2px; }
+.bt .appbar .brand-mark { font-size: 16px; }
+.bt .appbar h1 { font-size: clamp(18px, 2vw, 22px); }
+.bt .appbar .tg-bar { margin: 0; padding: 8px 12px; border-radius: 10px; }
+.bt .appbar .tabs { flex-wrap: nowrap; overflow-x: auto; gap: 4px; margin: 12px 0 0; padding: 0; border-bottom: 0; scrollbar-width: none; }
+.bt .appbar .tab { flex: 0 0 auto; padding: 12px 14px; border-radius: 8px 8px 0 0; }
+.bt .appbar .tab[aria-selected="true"] { background: transparent; color: #1D4ED8; box-shadow: inset 0 -3px 0 var(--g); }
+.bt .page { padding: 28px 32px 56px; }
+.bt .page .lead { margin: 0; }
+.bt .filters { position: static; margin: 20px 0 0; padding: 16px; border: 1px solid var(--g7); border-radius: 12px; }
+.bt section { padding: 32px 0 0; }
+/* 목표 모니터링 */
+.bt .mn-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; margin: 16px 0 0; }
+.bt .mn-controls .grp { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--g4); }
+.bt .seg { display: inline-flex; padding: 3px; border: 1px solid var(--g6); border-radius: 10px; background: #FFFFFF; }
+.bt .seg button { height: 34px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: var(--g3); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.bt .seg button:hover { color: #111827; background: var(--soft); }
+.bt .seg button[aria-pressed="true"] { background: var(--g); color: #FFFFFF; }
+.bt .mn-controls label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--g4); }
+.bt .mn-controls label[hidden] { display: none; }
+.bt th.mn-gs, .bt td.mn-gs { border-left: 1px solid var(--g6); }
+.bt tr.mn-row { cursor: pointer; }
+.bt tr.mn-row:hover td { background: var(--soft); }
+.bt tr.mn-row.is-sel td { background: var(--blue-soft); }
+.bt tr.mn-row td:first-child { position: sticky; left: 0; background: #FFFFFF; font-weight: 600; color: #111827; }
+.bt tr.mn-row.is-sel td:first-child { background: var(--blue-soft); }
+.bt .mn-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; font-size: 12px; color: var(--g5); }
+/* 광고 성과 */
+.bt td.ad-cr { white-space: normal; min-width: 220px; }
+.bt td.ad-cr b { display: block; color: #111827; font-weight: 600; }
+.bt td.ad-cr small { display: block; font-size: 11px; color: var(--g5); }
+.bt .ov-badge.is-keep { background: #F3F4F6; color: #374151; }
+.bt .ov-badge.is-none { background: transparent; color: var(--g5); box-shadow: inset 0 0 0 1px var(--g6); }
+.bt .cr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 16px 0 0; }
+.bt .cr-card { display: flex; flex-direction: column; border: 1px solid var(--g7); border-radius: 12px; padding: 12px; background: #FFFFFF; }
+.bt .cr-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
+.bt .cr-rank { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #111827; color: #FFFFFF; font-size: 12px; font-weight: 700; }
+.bt .cr-card h4 { margin: 12px 0 2px; font-size: 14px; font-weight: 700; color: #111827; line-height: 1.4; }
+.bt .cr-path { margin: 0; font-size: 11px; color: var(--g5); }
+.bt .cr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--g7); }
+.bt .cr-stats dt { font-size: 11px; color: var(--g5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt .cr-stats dd { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: #111827; font-variant-numeric: tabular-nums; }
+.bt .cr-stats dd.hl { color: var(--g); }
+.bt .cr-foot { margin: 10px 0 0; font-size: 11px; color: var(--g5); }
+.bt .cr-media { position: relative; width: 100%; border-radius: 8px; overflow: hidden; background: #F1F5F9; display: flex; align-items: center; justify-content: center; max-height: 340px; }
+.bt .cr-media.ar-9x16 { aspect-ratio: 9 / 16; }
+.bt .cr-media.ar-4x5 { aspect-ratio: 4 / 5; }
+.bt .cr-media.ar-1x1 { aspect-ratio: 1 / 1; }
+.bt .cr-media.ar-16x9 { aspect-ratio: 16 / 9; }
+.bt .cr-media img, .bt .cr-media video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.bt .cr-media img { background: transparent; }
+.bt .cr-media.cr-car { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; }
+.bt .cr-media.cr-car img { flex: 0 0 100%; scroll-snap-align: start; object-fit: cover; }
+.bt .cr-tag { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(17, 24, 39, .75); color: #FFFFFF; font-size: 11px; }
+.bt .cr-media.cr-text, .bt .cr-media.cr-empty { aspect-ratio: auto; min-height: 140px; padding: 16px; background: #FFFFFF; border: 1px solid var(--g7); font-size: 12px; color: var(--g5); }
+.bt .cr-ad { width: 100%; text-align: left; }
+.bt .cr-ad small { display: block; font-size: 11px; color: #111827; }
+.bt .cr-ad b { display: block; margin: 4px 0; font-size: 15px; color: #1A0DAB; font-weight: 600; line-height: 1.4; }
+.bt .cr-ad p { margin: 0; font-size: 12px; color: #4D5156; line-height: 1.5; }
+.bt td.adt-name { white-space: normal; min-width: 260px; }
+.bt tr.adt.lv0 td { background: var(--soft); font-weight: 700; color: #111827; }
+.bt tr.adt.lv1 td.adt-name { font-weight: 600; color: #111827; }
+.bt .adt-lv { margin-left: 8px; padding: 0 6px; border: 1px solid var(--g6); border-radius: 4px; font-size: 10px; font-weight: 400; color: var(--g5); }
+.bt .adt-leaf { display: flex; align-items: center; gap: 10px; padding-left: 22px; cursor: zoom-in; outline: none; }
+.bt .adt-leaf:focus-visible .adt-thumb { box-shadow: 0 0 0 2px var(--g); }
+.bt .adt-thumb { position: relative; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; background: #F1F5F9; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--g5); border: 1px solid var(--g7); }
+.bt .adt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bt .adt-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; color: #FFFFFF; background: rgba(17, 24, 39, .35); }
+.bt .adt-txt b { display: block; font-weight: 600; color: #111827; }
+.bt .adt-txt small { display: block; font-size: 11px; color: var(--g5); }
+.bt { position: relative; }
+.bt .cr-pop-host { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 60; }
+.bt .cr-pop { position: absolute; width: 360px; padding: 12px; border: 1px solid var(--g6); border-radius: 12px; background: #FFFFFF; box-shadow: 0 16px 40px rgba(15, 23, 42, .22); pointer-events: none; }
+.bt .cr-pop[hidden] { display: none; }
+.bt .cr-pop .cr-media { max-height: min(62vh, 560px); }
+.bt .cr-pop .cr-media.ar-16x9 { max-height: none; }
+.bt .cr-pop-head b { display: block; font-size: 14px; color: #111827; }
+.bt .cr-pop-head small { display: block; margin: 2px 0 8px; font-size: 11px; color: var(--g5); }
+.bt .cr-pop-cap { margin: 8px 0 0; font-size: 12px; color: #374151; white-space: normal; }
+.bt td.adt-name { white-space: nowrap; min-width: 320px; }
+.bt td.adt-name .adt-txt b { white-space: normal; }
+.bt .adt-lv { white-space: nowrap; display: inline-block; }
+.bt .env-pill { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.bt .tile .foot.tg { margin: 4px 0 0; font-weight: 600; }
+/* 인사이트 */
+.bt .ins { margin: 20px 0 0; padding: 20px 24px; border: 1px solid #BFDBFE; border-radius: 12px; background: #FFFFFF; box-shadow: inset 4px 0 0 var(--g); min-height: 120px; }
+.bt .ins-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; }
+.bt .ins-head b { font-size: 15px; color: #111827; }
+.bt .ins-head span { font-size: 12px; color: var(--g5); }
+.bt .ins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 24px; }
+.bt .ins-col h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #111827; }
+.bt .ins-col h4 span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #E5E7EB; color: #374151; font-size: 11px; }
+.bt .ins-action h4 span { background: var(--g); color: #FFFFFF; }
+.bt .ins-col ul { margin: 0; padding: 0; list-style: none; }
+.bt .ins-col li { position: relative; margin: 0 0 8px; padding-left: 12px; font-size: 13px; line-height: 1.6; color: #374151; }
+.bt .ins-col li::before { content: ''; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: #9CA3AF; }
+.bt .ins-col li em { margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--blue-soft); color: #1D4ED8; font-style: normal; font-size: 11px; font-weight: 700; }
+.bt .ins-cause li::before { background: var(--red); }
+.bt .ins-action li::before { background: var(--g); }
+.bt .ins-err { margin: 0; color: var(--red); font-size: 13px; }
+.bt .ad-crit { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--g5); }
+@media (max-width: 760px) { .bt .fn-row { grid-template-columns: minmax(100px, 1fr) 64px 84px 68px; } .bt .fn-row > :nth-child(2) { display: none; } }
+@media (max-width: 640px) { .bt .appbar { padding: 12px 16px 0; } .bt .page { padding: 20px 16px 40px; } .bt .tile .val { font-size: 24px; } }
+@media print { .bt { background: #FFFFFF; } .bt .appbar { position: static; box-shadow: none; } .bt .tabs { display: none; } .bt section { break-before: page; } }
+</style>
+
+<div class="bt">
+  <header class="appbar" id="top">
+    <div class="appbar-row">
+      <div class="appbar-title">
+        <div class="brand" id="brand"><span class="brand-mark" id="brand-mark">BEAURIT</span><span class="brand-tag">2027 매출 트래킹</span><span class="env-pill" id="env-pill" title="2027 실적·광고·구독 지표는 샘플 데이터. 실데이터 연결 시 제거">샘플 데이터</span></div>
+        <h1 id="title">2027 매출 목표 달성 현황</h1>
+      </div>
+      <div class="tg-bar" id="target-sync">
+        <button class="btn-primary" type="button" id="refresh-targets">목표 업데이트</button>
+        <a class="btn-ghost link" id="open-sheet" href="https://docs.google.com/spreadsheets/d/1VQhRpOk1ACZK9P0DJHNEmkWi3s9CektX11CD7WcoJfw/edit" target="_blank" rel="noopener">목표·전략 시트 열기</a>
+        <span class="tg-status" data-draw="tg_status" data-source="targets">—</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="화면 선택">
+      <button class="tab" type="button" data-tab="overview" aria-selected="true">개요</button>
+      <button class="tab" type="button" data-tab="monitor" aria-selected="false">목표 모니터링</button>
+      <button class="tab" type="button" data-tab="ads" aria-selected="false">광고 성과</button>
+      <button class="tab" type="button" data-tab="funnel" aria-selected="false">퍼널</button>
+      <button class="tab" type="button" data-tab="repeat" aria-selected="false">재구매·교차구매</button>
+      <button class="tab" type="button" data-tab="product" aria-selected="false">상품 매출</button>
+      <button class="tab" type="button" data-tab="subscription" aria-selected="false">구독</button>
+      <button class="tab" type="button" data-tab="leading" aria-selected="false">선행 지표</button>
+      <button class="tab" type="button" data-tab="definitions" aria-selected="false">데이터 정의</button>
+    </nav>
+  </header>
+
+  <main class="page" id="page">
+  <div class="filters" id="filters">
+    <label>기간
+      <select class="dash-select" data-draw="f_month" data-filter="f_month" aria-label="기간" data-source="sales"></select>
+    </label>
+    <label>매출유형
+      <select class="dash-select" data-filter="f_rev" aria-label="매출유형">
+        <option value="">전체</option><option value="상품">상품</option><option value="구독">구독</option>
+      </select>
+    </label>
+    <label>기간유형
+      <select class="dash-select" data-filter="f_period" aria-label="기간유형">
+        <option value="">전체</option><option value="행사">행사기간</option><option value="비행사">비행사기간</option>
+      </select>
+    </label>
+    <label>고객유형
+      <select class="dash-select" data-filter="f_cust" aria-label="고객유형">
+        <option value="">전체</option><option value="신규">신규</option><option value="재구매">재구매</option><option value="재구독">재구독</option>
+      </select>
+    </label>
+    <label>채널
+      <select class="dash-select" data-filter="f_channel" aria-label="채널">
+        <option value="">전체</option><option value="Meta">Meta</option><option value="Google">Google</option><option value="인플루언서">인플루언서</option><option value="오가닉·기타">오가닉·기타</option>
+      </select>
+    </label>
+    <label>상품군
+      <select class="dash-select" data-filter="f_product" aria-label="상품군">
+        <option value="">전체</option><option value="토핑2 세트">토핑2 세트</option><option value="베이직바 세트">베이직바 세트</option><option value="토핑1 세트">토핑1 세트</option><option value="홈필라테스 세트">홈필라테스 세트</option><option value="기타·단품">기타·단품</option><option value="코어클럽">코어클럽</option><option value="유료 마사지클럽">유료 마사지클럽</option>
+      </select>
+    </label>
+    <button class="btn-ghost" type="button" id="reset">필터 초기화</button>
+    <p class="filter-note" id="filter-note">개요·상품 매출 화면에 적용. 기간유형·채널은 상품 매출 전용 구분으로, 선택 시 구독 매출 제외.</p>
+  </div>
+
+  <section id="overview" data-section>
+    <h2>1. 목표 대비 실적</h2>
+    <p class="sub">연간 목표 <b data-draw="y_total" data-source="target_year" data-field="total" data-row="0">—</b>(상품 <span data-draw="y_product" data-source="target_year" data-field="product" data-row="0">—</span>, 구독 <span data-draw="y_sub" data-source="target_year" data-field="sub" data-row="0">—</span>). 구글 시트 '목표' 탭의 월 목표 누적치 기준으로 비교.</p>
+
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_overview" data-source="ins_overview" id="ins-overview"></div>
+
+    <div class="card annual" id="annual-card">
+      <div class="ann-head">
+        <div><h3>연간 목표 대비 누적 달성률</h3><p class="cap" data-draw="a_note">—</p></div>
+        <div class="ann-pct dash-skeleton" data-draw="a_pct" data-source="annual" data-field="year_attain_pct" data-row="0">—</div>
+      </div>
+      <div class="ann-bar" data-draw="a_bar" data-source="annual"></div>
+      <dl class="ann-stats">
+        <div><dt>누적 매출</dt><dd data-draw="a_ytd" data-source="annual" data-field="ytd_rev" data-row="0">—</dd></div>
+        <div><dt>연간 목표</dt><dd data-draw="a_year" data-source="annual" data-field="year_target" data-row="0">—</dd></div>
+        <div><dt>잔여 목표</dt><dd data-draw="a_remain" data-source="annual" data-field="remain" data-row="0">—</dd></div>
+        <div><dt>잔여 기간 월평균 필요 매출</dt><dd data-draw="a_need" data-source="annual" data-field="need_per_month" data-row="0">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="card" id="outlook-card">
+      <div class="ov-head">
+        <div><h3>진행 판정 및 연말 전망</h3><p class="cap" data-draw="ov_through">—</p></div>
+        <span class="ov-badge dash-skeleton" data-draw="ov_status" data-source="outlook" data-field="status" data-row="0">—</span>
+      </div>
+      <div class="ov-grid">
+        <div><dt>목표 진도 대비</dt><dd data-draw="ov_gap" data-source="outlook" data-field="gap_pp" data-row="0">—</dd><small>0%p 이상 정상 · -5%p 이상 주의 · 그 미만 위험</small></div>
+        <div><dt>연말 예상 매출(추정)</dt><dd class="dash-skeleton" data-draw="ov_fc" data-source="outlook" data-field="forecast_year" data-row="0">—</dd><small>연간 목표 대비 <span data-draw="ov_fc_pct" data-source="outlook" data-field="forecast_pct" data-row="0">—</span> · 최근 3개월 월평균 유지 가정</small></div>
+        <div><dt>잔여 기간 월평균 필요 매출</dt><dd class="dash-skeleton" data-draw="ov_need" data-source="outlook" data-field="need_per_month" data-row="0">—</dd><small>최근 3개월 월평균 <span data-draw="ov_recent" data-source="outlook" data-field="recent3_avg" data-row="0">—</span> 대비 <span data-draw="ov_need_up" data-source="outlook" data-field="need_vs_recent_pct" data-row="0">—</span></small></div>
+      </div>
+      <div class="ov-gapbox">
+        <p class="ov-gaptitle">동기간 목표 대비 격차 <b class="dash-skeleton" data-draw="ov_gap_total" data-source="outlook" data-field="ytd_gap" data-row="0">—</b></p>
+        <ul>
+          <li>상품 매출 격차 <b data-draw="ov_gap_prod" data-source="outlook" data-field="product_gap" data-row="0">—</b></li>
+          <li>구독 매출 격차 <b data-draw="ov_gap_sub" data-source="outlook" data-field="sub_gap" data-row="0">—</b></li>
+          <li>미달분 중 상품 비중 <b data-draw="ov_gap_share" data-source="outlook" data-field="product_gap_share_pct" data-row="0">—</b></li>
+          <li>최대 미달 월 <b data-draw="ov_worst" data-source="outlook" data-field="worst_gap" data-row="0">—</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" id="diag-card">
+      <h3>엔진별 진단 및 권장 액션</h3>
+      <p class="cap">엔진별 대표 지표를 기준값과 비교해 판정하고, 판정 결과에 따른 권장 액션 표시. 연결 항목 선택 시 상세 화면 이동. 기준값 위에 커서를 두면 출처 표시.</p>
+      <div class="tw">
+        <table data-source="engine_diag" data-row-key="engine" id="diag-table">
+          <thead><tr><th data-field="engine">엔진 · 지표</th><th class="r" data-field="current">현재값</th><th class="r" data-field="ref_label">기준값</th><th data-field="status">판정</th><th data-field="action">권장 액션</th><th data-field="owner">담당</th><th>연결</th></tr></thead>
+          <tbody data-draw="diag_body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tiles" id="kpi-tiles">
+      <div class="tile" id="kpi-target"><p class="lab">동기간 목표</p><div class="val dash-skeleton" data-draw="k_target" data-source="kpi" data-field="cum_target" data-row="0">—</div><p class="foot">구글 시트 '목표' 탭 월 목표 합계</p></div>
+      <div class="tile" id="kpi-attain"><p class="lab">목표 달성률</p><div class="val hl dash-skeleton" data-draw="k_attain" data-source="kpi" data-field="attain_pct" data-row="0">—</div><p class="foot" data-draw="k_attain_note">—</p></div>
+      <div class="tile" id="kpi-base"><p class="lab">상시 매출 비중 <span class="pill">가정</span></p><div class="val dash-skeleton" data-draw="k_base" data-source="kpi" data-field="base_share_pct" data-row="0">—</div><p class="foot">(비행사기간 상품 + 구독) ÷ 전체 매출 · 목표 <span data-draw="k_base_t" data-source="kpi" data-field="base_target_pct" data-row="0">—</span></p></div>
+      <div class="tile" id="kpi-sub"><p class="lab">구독 매출 누적</p><div class="val dash-skeleton" data-draw="k_sub" data-source="kpi" data-field="sub_rev" data-row="0">—</div><p class="foot">코어클럽 + 유료 마사지클럽</p></div>
+    </div>
+
+    <div class="card" id="monthly-card">
+      <div class="card-head">
+        <div><h3>월별 매출 및 목표</h3><p class="cap">2027 실적(샘플), 2026 동월 실적(실측), 월 목표. 세부 필터 적용 시 목표선 미표시.</p></div>
+        <label>보기
+          <select class="dash-select" data-filter="view" aria-label="보기 방식">
+            <option value="month">월별</option><option value="cum">누적</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart" data-draw="ch_monthly" data-source="monthly" id="chart-monthly"></div>
+      <div class="legend"><span style="--c:#2563EB">2027 실적(샘플)</span><span style="--c:#CBD5E1">2026 동월 실적(실측)</span><span class="dash" style="--c:#DC2626">목표</span></div>
+    </div>
+
+    <div class="card" id="tree-card">
+      <h3>레이어별 매출 구성</h3>
+      <p class="cap">상품 매출: 기간유형 → 고객유형 → 채널. 구독 매출: 고객유형 → 상품. 행 선택 시 하위 항목 표시.</p>
+      <div class="tw">
+        <table data-source="tree" data-row-key="path" id="tree-table">
+          <thead><tr><th data-field="label">구분</th><th class="r" data-field="revenue">매출</th><th class="r" data-field="share_pct">비중</th><th class="r" data-field="orders">주문·결제 건수</th></tr></thead>
+          <tbody data-draw="tree"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="monitor" data-section hidden>
+    <h2>2. 목표 모니터링: 주간 · 월간 · 누적 달성률</h2>
+    <p class="sub">구글 시트 '목표' 탭의 월 목표를 기준으로 기간 단위와 구분 기준을 바꿔 목표 대비 실적을 상시 점검. 월 목표는 일할 계산해 주간·진행 중 기간에 적용. 전역 필터 미적용.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_monitor" data-source="ins_monitor" id="ins-monitor"></div>
+    <div class="mn-controls" id="mn-controls">
+      <div class="grp">기간 단위
+        <div class="seg" role="group" aria-label="기간 단위">
+          <button type="button" data-mn-set="mn_unit" data-mn-val="week" aria-pressed="false">주간</button>
+          <button type="button" data-mn-set="mn_unit" data-mn-val="month" aria-pressed="true">월간</button>
+          <button type="button" data-mn-set="mn_unit" data-mn-val="cum" aria-pressed="false">누적</button>
+        </div>
+      </div>
+      <div class="grp">구분 기준
+        <div class="seg" role="group" aria-label="구분 기준">
+          <button type="button" data-mn-set="mn_split" data-mn-val="type" aria-pressed="true">상품 + 구독</button>
+          <button type="button" data-mn-set="mn_split" data-mn-val="period" aria-pressed="false">행사 · 비행사기간</button>
+          <button type="button" data-mn-set="mn_split" data-mn-val="product" aria-pressed="false">상품군</button>
+        </div>
+      </div>
+      <label id="mn-assume" hidden>비행사기간 상품 목표 비중(가정)
+        <select class="dash-select" data-mn="mn_off" aria-label="비행사기간 상품 목표 비중 가정">
+          <option value="40">상품 목표의 40%</option><option value="50">상품 목표의 50%</option><option value="60">상품 목표의 60%</option><option value="70">상품 목표의 70%</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tiles" id="mn-tiles">
+      <div class="tile" id="mn-target-tile"><p class="lab">기간 목표</p><div class="val dash-skeleton" data-draw="mn_t_target" data-source="mn_kpi" data-field="target" data-row="0">—</div><p class="foot" data-draw="mn_t_period">—</p></div>
+      <div class="tile" id="mn-actual-tile"><p class="lab">기간 실적</p><div class="val dash-skeleton" data-draw="mn_t_actual" data-source="mn_kpi" data-field="actual" data-row="0">—</div><p class="foot" data-draw="mn_t_below">—</p></div>
+      <div class="tile" id="mn-pct-tile"><p class="lab">목표 달성률</p><div class="val dash-skeleton" data-draw="mn_t_pct" data-source="mn_kpi" data-field="pct" data-row="0">—</div><p class="foot" data-draw="mn_t_delta">—</p></div>
+      <div class="tile" id="mn-gap-tile"><p class="lab">목표 대비 차이</p><div class="val dash-skeleton" data-draw="mn_t_gap" data-source="mn_kpi" data-field="gap" data-row="0">—</div><p class="foot">실적 - 목표</p></div>
+    </div>
+
+    <div class="card" id="mn-chart-card">
+      <h3>구분별 실적 및 목표</h3>
+      <p class="cap" data-draw="mn_caption">—</p>
+      <div class="chart" data-draw="ch_mn" data-source="mn_rows" id="chart-mn"></div>
+      <div class="legend" data-draw="mn_legend"></div>
+      <div class="tw">
+        <table data-source="mn_rows" data-row-key="period" id="mn-table">
+          <thead><tr data-draw="mn_head"></tr></thead>
+          <tbody data-draw="mn_body"></tbody>
+        </table>
+      </div>
+      <div class="mn-foot"><span>* 진행 중 기간(데이터 마지막 날짜까지 경과일 기준 목표)</span><span>달성률 100% 이상 파랑, 미만 빨강</span><span>최근 기간이 위</span></div>
+    </div>
+
+    <div class="card" id="mn-seg-card">
+      <h3 data-draw="mn_seg_title">—</h3>
+      <p class="cap">회색 막대는 목표, 색 막대는 실적, 빨간 세로선은 목표 지점. 전체 행은 별도 축. 상품군은 시트에 구분별 목표가 없어 상품 목표 대비 기여도 표시(#3에서 상품군 목표 설정 시 반영).</p>
+      <div class="chart sm" data-draw="ch_mn_seg" data-source="mn_seg" id="chart-mn-seg"></div>
+    </div>
+  </section>
+
+  <section id="ads" data-section hidden>
+    <h2>3. 광고 성과: 효율 및 소재별 성과</h2>
+    <p class="sub">상시 엔진 ① 관리 지표. Meta·Google 광고비 대비 매출·구매 효율과 소재별 성과를 비교해 증액·교체 검토 대상 소재를 판별. 예산·소재 변경은 클라이언트 승인 후 반영.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_ads" data-source="ins_ads" id="ins-ads"></div>
+    <div class="fn-controls" id="ads-controls">
+      <label>기간
+        <select class="dash-select" data-draw="ad_month" aria-label="광고 기간" data-source="ads"></select>
+      </label>
+      <label>채널
+        <select class="dash-select" data-ad="ad_ch" aria-label="광고 채널">
+          <option value="">전체</option><option value="Meta">Meta</option><option value="Google">Google</option>
+        </select>
+      </label>
+      <label>소구 포인트
+        <select class="dash-select" data-ad="ad_appeal" aria-label="소구 포인트">
+          <option value="">전체</option><option value="가격 혜택">가격 혜택</option><option value="브랜드">브랜드</option><option value="사용 장면">사용 장면</option><option value="사용 후기">사용 후기</option><option value="상품">상품</option><option value="인플루언서">인플루언서</option><option value="제품 디테일">제품 디테일</option><option value="카테고리">카테고리</option>
+        </select>
+      </label>
+      <label>포맷
+        <select class="dash-select" data-ad="ad_format" aria-label="소재 포맷">
+          <option value="">전체</option><option value="영상">영상</option><option value="이미지">이미지</option><option value="캐러셀">캐러셀</option><option value="검색">검색</option><option value="쇼핑">쇼핑</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tiles" id="ads-tiles">
+      <div class="tile" id="ad-spend-tile"><p class="lab">광고비</p><div class="val dash-skeleton" data-draw="ad_t_spend" data-source="ads_kpi" data-field="spend" data-row="0">—</div><p class="foot" data-draw="ad_d_spend">—</p><p class="foot tg" data-draw="ad_tg_spend" data-source="targets">—</p></div>
+      <div class="tile" id="ad-roas-tile"><p class="lab">ROAS</p><div class="val hl dash-skeleton" data-draw="ad_t_roas" data-source="ads_kpi" data-field="roas_pct" data-row="0">—</div><p class="foot" data-draw="ad_d_roas">—</p><p class="foot tg" data-draw="ad_tg_roas" data-source="targets">—</p></div>
+      <div class="tile" id="ad-rev-tile"><p class="lab">광고 기여 매출</p><div class="val dash-skeleton" data-draw="ad_t_rev" data-source="ads_kpi" data-field="revenue" data-row="0">—</div><p class="foot">구매 <span data-draw="ad_t_pur" data-source="ads_kpi" data-field="purchases" data-row="0">—</span></p></div>
+      <div class="tile" id="ad-cpa-tile"><p class="lab">CPA</p><div class="val dash-skeleton" data-draw="ad_t_cpa" data-source="ads_kpi" data-field="cpa" data-row="0">—</div><p class="foot" data-draw="ad_d_cpa">—</p><p class="foot tg" data-draw="ad_tg_cpa" data-source="targets">—</p></div>
+      <div class="tile" id="ad-ncac-tile"><p class="lab">신규 고객 획득 비용</p><div class="val dash-skeleton" data-draw="ad_t_ncac" data-source="ads_kpi" data-field="ncac" data-row="0">—</div><p class="foot" data-draw="ad_d_ncac">—</p><p class="foot tg" data-draw="ad_tg_ncac" data-source="targets">—</p></div>
+      <div class="tile" id="ad-ctr-tile"><p class="lab">CTR</p><div class="val dash-skeleton" data-draw="ad_t_ctr" data-source="ads_kpi" data-field="ctr_pct" data-row="0">—</div><p class="foot" data-draw="ad_d_ctr">—</p></div>
+      <div class="tile" id="ad-cvr-tile"><p class="lab">CVR(클릭 대비 구매)</p><div class="val dash-skeleton" data-draw="ad_t_cvr" data-source="ads_kpi" data-field="cvr_pct" data-row="0">—</div><p class="foot" data-draw="ad_d_cvr">—</p></div>
+    </div>
+    <p class="rp-note" data-draw="ad_note" data-source="ads_creative">—</p>
+
+    <div class="card" id="ad-trend-card">
+      <div class="card-head">
+        <div><h3>주간 광고 효율 추이</h3><p class="cap">채널·소구 포인트·포맷 필터 반영, 기간 필터 미반영. 주 시작일(월요일) 기준.</p></div>
+        <label>지표
+          <select class="dash-select" data-ad="ad_metric" aria-label="추이 지표">
+            <option value="roas">ROAS</option><option value="cpa">CPA</option><option value="ncac">신규 고객 획득 비용</option><option value="ctr_pct">CTR</option><option value="cvr_pct">CVR</option><option value="spend">광고비</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart" data-draw="ch_ad_trend" data-source="ads_trend" id="chart-ad-trend"></div>
+      <div class="legend"><span style="--c:#2563EB">Meta</span><span style="--c:#DC2626">Google</span></div>
+    </div>
+
+    <div class="card" id="ad-best-card">
+      <div class="card-head">
+        <div><h3>성과 좋은 소재</h3><p class="cap">같은 채널 평균 ROAS 대비 120% 이상(효율 상위) 소재 우선. 4개 미만이면 판정 보류·효율 하위를 제외한 소재 중 고른 기준 상위 순으로 보충, 최대 6개. 영상은 재생 버튼으로 확인.</p></div>
+        <label>순위 기준
+          <select class="dash-select" data-ad="ad_best" aria-label="성과 좋은 소재 순위 기준">
+            <option value="roas">ROAS 높은 순</option><option value="cpa">CPA 낮은 순</option><option value="ncac">신규 고객 획득 비용 낮은 순</option>
+          </select>
+        </label>
+      </div>
+      <div class="cr-grid" data-draw="ad_best" data-source="ads_best creatives" id="ad-best-grid"></div>
+      <p class="cap" style="margin:12px 0 0">현재 소재 이미지·영상은 SAMPLE 자리표시 그래픽. 운영 시 Meta 광고 소재(썸네일·영상 원본)와 Google Ads 애셋으로 대체.</p>
+    </div>
+
+    <div class="card" id="ad-tree-card">
+      <h3>매체 > 캠페인 > 세트 > 소재 성과</h3>
+      <p class="cap">기간·채널·소구 포인트·포맷 필터 반영. 행 선택 시 하위 단계 표시. 소재명에 마우스를 올리면 소재 미리보기(영상 자동 재생). Google 세트는 광고그룹·애셋 그룹 기준.</p>
+      <div class="tw">
+        <table data-source="ads_tree" data-row-key="path" id="ad-tree-table">
+          <thead><tr><th data-field="label">매체 · 캠페인 · 세트 · 소재</th><th class="r" data-field="spend">광고비</th><th class="r" data-field="revenue">매출</th><th class="r" data-field="roas_pct">ROAS</th><th class="r" data-field="cpa">CPA</th><th class="r" data-field="ncac">신규 고객 획득 비용</th><th class="r" data-field="ctr_pct">CTR</th><th class="r" data-field="cvr_pct">CVR</th><th data-field="verdict">판정 · 광고비 비중</th></tr></thead>
+          <tbody data-draw="ad_tree_body"></tbody>
+        </table>
+      </div>
+      <ul class="ad-crit">
+        <li>효율 상위: 채널 평균 ROAS 대비 120% 이상</li>
+        <li>효율 하위: 80% 이하</li>
+        <li>피로도: 최근 3주 CTR이 최고 3주 평균의 70% 미만</li>
+        <li>판정 보류: 광고비 비중 2% 미만</li>
+        <li>CTR 변화: 최고 3주 대비 최근 3주</li>
+      </ul>
+    </div>
+
+    <div class="card" id="ad-dim-card">
+      <div class="card-head">
+        <div><h3>소구 포인트·포맷별 효율</h3><p class="cap">기간·채널 필터 반영. ROAS 높은 순. 진한 막대는 최상위 항목.</p></div>
+        <label>구분 기준
+          <select class="dash-select" data-ad="ad_dim" aria-label="효율 구분 기준">
+            <option value="appeal">소구 포인트</option><option value="format">포맷</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart sm" data-draw="ch_ad_dim" data-source="ads_dim" id="chart-ad-dim"></div>
+      <p class="cap" style="margin:12px 0 0">매출·구매는 Cafe24 주문을 GA4 소스·매체로 매칭한 기준(라스트 클릭 추정). 광고 플랫폼 자체 집계 전환과 차이 발생 가능. 운영 시 Meta·Google Ads 소재 리포트(일 1회) 적용.</p>
+    </div>
+  </section>
+
+  <section id="funnel" data-section hidden>
+    <h2>4. 퍼널 단계별 전환 현황</h2>
+    <p class="sub">획득 퍼널(유입 세션 → 첫 구매)과 전환 퍼널(첫 구매 고객 → 재구매·구독 유지)로 구분. 전환 퍼널은 첫 구매 월 코호트 기준이며, 관찰 기간 미충족 단계는 잠정치로 표시.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_funnel" data-source="ins_funnel" id="ins-funnel"></div>
+    <div class="fn-controls" id="funnel-controls">
+      <label>기준 월
+        <select class="dash-select" data-draw="fn_month" aria-label="퍼널 기준 월" data-source="funnel"></select>
+      </label>
+      <label>첫 구매 채널
+        <select class="dash-select" data-fn="fn_ch" aria-label="첫 구매 채널">
+          <option value="">전체</option><option value="Meta">Meta</option><option value="Google">Google</option><option value="인플루언서">인플루언서</option><option value="오가닉·기타">오가닉·기타</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tiles" id="funnel-tiles">
+      <div class="tile" id="fn-first-tile"><p class="lab">첫 구매 고객 수</p><div class="val dash-skeleton" data-draw="fn_t_first" data-source="funnel_view" data-field="count" data-where="stage=s5">—</div><p class="foot" data-draw="fn_n_first">—</p></div>
+      <div class="tile" id="fn-conv-tile"><p class="lab">유입 세션 대비 첫 구매 전환율</p><div class="val dash-skeleton" data-draw="fn_t_conv" data-source="funnel_view" data-field="from_base_pct" data-where="stage=s5">—</div><p class="foot" data-draw="fn_n_conv">—</p></div>
+      <div class="tile" id="fn-rep-tile"><p class="lab">90일 내 재구매율</p><div class="val dash-skeleton" data-draw="fn_t_rep" data-source="funnel_view" data-field="step_pct" data-where="stage=s6">—</div><p class="foot" data-draw="fn_n_rep">—</p></div>
+      <div class="tile" id="fn-sub-tile"><p class="lab">구독 전환율</p><div class="val dash-skeleton" data-draw="fn_t_sub" data-source="funnel_view" data-field="step_pct" data-where="stage=s7">—</div><p class="foot" data-draw="fn_n_sub">—</p></div>
+    </div>
+    <p class="fn-note" data-draw="fn_note" data-source="funnel_view">—</p>
+
+    <div class="grid2" id="funnel-blocks">
+      <div class="card" id="fn-acq-card"><h3>획득 퍼널(① 상시 유입)</h3><p class="cap">유입 세션 기준. 막대 길이는 단계별 고객 수.</p><div class="fn-list" data-draw="fn_acq" data-source="funnel_view"></div></div>
+      <div class="card" id="fn-ret-card"><h3>전환 퍼널(② 재구매 · ③ 구독)</h3><p class="cap">해당 월 첫 구매 고객 기준. 재구매·구독 전환은 첫 구매 고객 대비, 2회차·4회차는 직전 단계 대비.</p><div class="fn-list" data-draw="fn_ret" data-source="funnel_view"></div></div>
+    </div>
+
+    <div class="card" id="fn-trend-card">
+      <div class="card-head">
+        <div><h3>구간별 전환율 월별 추이</h3><p class="cap">채움 원은 확정치, 빈 원과 점선은 관찰 기간 미충족 잠정치.</p></div>
+        <label>구간
+          <select class="dash-select" data-fn="fn_tr" aria-label="전환 구간">
+            <option value="s5">결제 시작 → 첫 구매</option><option value="s2">유입 → 상세 조회</option><option value="s3">상세 조회 → 장바구니</option><option value="s4">장바구니 → 결제 시작</option><option value="s6">첫 구매 → 90일 재구매</option><option value="s7">첫 구매 → 구독 전환</option><option value="s8">구독 → 2회차</option><option value="s9">2회차 → 4회차</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart" data-draw="ch_fn_trend" data-source="funnel_trend" id="chart-fn-trend"></div>
+      <div class="tw">
+        <table data-source="funnel_trend" data-row-key="month" id="fn-table">
+          <thead><tr><th data-field="month">첫 구매 월</th><th class="r" data-field="r_s2">유입 → 상세</th><th class="r" data-field="r_s3">상세 → 장바구니</th><th class="r" data-field="r_s4">장바구니 → 결제</th><th class="r" data-field="r_s5">결제 → 첫 구매</th><th class="r" data-field="r_s6">90일 재구매</th><th class="r" data-field="r_s7">구독 전환</th><th class="r" data-field="r_s8">구독 → 2회차</th><th class="r" data-field="r_s9">2회차 → 4회차</th></tr></thead>
+          <tbody data-draw="fn_tbody"></tbody>
+        </table>
+      </div>
+      <p class="cap" style="margin:12px 0 0">* 관찰 기간 미충족 잠정치(90일 재구매 90일, 구독 전환 60일, 2회차 56일, 4회차 112일 기준). 운영 시 GA4 이벤트(상세 조회·장바구니·결제 시작), Cafe24 주문, 코어클럽 DB 집계 적용.</p>
+    </div>
+  </section>
+
+  <section id="repeat" data-section hidden>
+    <h2>5. 재구매·교차구매 현황</h2>
+    <p class="sub">상시 엔진 ② 관리 지표. 첫 구매 고객의 90일 내 재구매, 다른 상품군 교차구매, 재구매 소요일을 첫 구매 월 코호트 기준으로 집계. CRM 시나리오 개입 시점과 교차 제안 상품 선정의 근거로 활용.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_repeat" data-source="ins_repeat" id="ins-repeat"></div>
+    <div class="fn-controls" id="repeat-controls">
+      <label>첫 구매 월
+        <select class="dash-select" data-draw="rp_month" aria-label="첫 구매 월" data-source="repeat"></select>
+      </label>
+      <label>첫 구매 채널
+        <select class="dash-select" data-rp="rp_ch" aria-label="첫 구매 채널">
+          <option value="">전체</option><option value="Meta">Meta</option><option value="Google">Google</option><option value="인플루언서">인플루언서</option><option value="오가닉·기타">오가닉·기타</option>
+        </select>
+      </label>
+      <label>첫 구매 상품군
+        <select class="dash-select" data-rp="rp_prod" aria-label="첫 구매 상품군">
+          <option value="">전체</option><option value="토핑2 세트">토핑2 세트</option><option value="베이직바 세트">베이직바 세트</option><option value="토핑1 세트">토핑1 세트</option><option value="홈필라테스 세트">홈필라테스 세트</option><option value="기타·단품">기타·단품</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tiles" id="repeat-tiles">
+      <div class="tile" id="rp-rate-tile"><p class="lab">90일 내 재구매율</p><div class="val hl dash-skeleton" data-draw="rp_t_rate" data-source="rep_kpi" data-field="repeat_pct" data-row="0">—</div><p class="foot">재구매 고객 <span data-draw="rp_t_reps" data-source="rep_kpi" data-field="repeaters" data-row="0">—</span> ÷ 첫 구매 고객 <span data-draw="rp_t_base" data-source="rep_kpi" data-field="base" data-row="0">—</span></p></div>
+      <div class="tile" id="rp-cross-tile"><p class="lab">90일 내 교차구매율</p><div class="val dash-skeleton" data-draw="rp_t_cross" data-source="rep_kpi" data-field="cross_pct" data-row="0">—</div><p class="foot">첫 구매와 다른 상품군 재구매 고객 ÷ 첫 구매 고객</p></div>
+      <div class="tile" id="rp-xshare-tile"><p class="lab">재구매 중 교차구매 비중</p><div class="val dash-skeleton" data-draw="rp_t_xshare" data-source="rep_kpi" data-field="cross_share_pct" data-row="0">—</div><p class="foot">교차구매 고객 ÷ 재구매 고객</p></div>
+      <div class="tile" id="rp-med-tile"><p class="lab">재구매 소요일 중앙값</p><div class="val dash-skeleton" data-draw="rp_t_med" data-source="rep_kpi" data-field="median_days" data-row="0">—</div><p class="foot">구간 분포 기준 추정치</p></div>
+      <div class="tile" id="rp-rev-tile"><p class="lab">재구매 매출</p><div class="val dash-skeleton" data-draw="rp_t_rev" data-source="rep_kpi" data-field="repeat_revenue" data-row="0">—</div><p class="foot">재구매 객단가 <span data-draw="rp_t_aov" data-source="rep_kpi" data-field="repeat_aov" data-row="0">—</span></p></div>
+    </div>
+    <p class="rp-note" data-draw="rp_note" data-source="rep_kpi">—</p>
+
+    <div class="grid2" id="repeat-grid">
+      <div class="card" id="rp-days-card">
+        <h3>재구매 소요일 분포</h3>
+        <p class="cap">첫 구매 후 재구매까지 걸린 일수 구간별 비중. 진한 막대는 중앙값 구간, CRM 메시지 발송 시점 설계 기준.</p>
+        <div class="chart" data-draw="ch_rp_days" data-source="rep_days rep_kpi" id="chart-rp-days"></div>
+      </div>
+      <div class="card" id="rp-channel-card">
+        <h3>첫 구매 채널별 재구매·교차구매율</h3>
+        <p class="cap">90일 내 기준. 유입 채널별 고객 질 비교.</p>
+        <div class="tw">
+          <table data-source="rep_channel" data-row-key="channel" id="rp-channel-table">
+            <thead><tr><th data-field="channel">첫 구매 채널</th><th class="r" data-field="base">첫 구매 고객</th><th class="r" data-field="repeat_pct">재구매율</th><th class="r" data-field="cross_pct">교차구매율</th></tr></thead>
+            <tbody data-draw="rp_ch_body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="rp-matrix-card">
+      <h3>교차구매 경로</h3>
+      <p class="cap">행: 첫 구매 상품군, 열: 90일 내 재구매 상품군. 각 칸은 해당 첫 구매 상품군 재구매 고객 중 비중. 회색 테두리는 동일 상품군 재구매, 파란 테두리는 상품군별 최다 교차 경로. 행 선택 시 첫 구매 상품군 필터 적용.</p>
+      <div class="tw">
+        <table data-source="rep_matrix" data-row-key="first_product" id="rp-matrix-table">
+          <thead><tr><th data-field="first_product">첫 구매 상품군</th><th class="r" data-field="repeaters">재구매 고객</th><th class="r" data-field="repeat_pct">재구매율</th><th class="r" data-field="to_t2">→ 토핑2</th><th class="r" data-field="to_bb">→ 베이직바</th><th class="r" data-field="to_t1">→ 토핑1</th><th class="r" data-field="to_hp">→ 홈필라테스</th><th class="r" data-field="to_et">→ 기타·단품</th></tr></thead>
+          <tbody data-draw="rp_matrix_body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="rp-cohort-card">
+      <h3>첫 구매 월 코호트별 누적 재구매율</h3>
+      <p class="cap">첫 구매 채널·상품군 필터 반영. * 관찰 기간 미충족 잠정치(첫 구매 월 15일 기준).</p>
+      <div class="tw">
+        <table data-source="rep_cohort" data-row-key="month" id="rp-cohort-table">
+          <thead><tr><th data-field="month">첫 구매 월</th><th class="r" data-field="base">첫 구매 고객</th><th class="r" data-field="d30_pct">30일 내</th><th class="r" data-field="d60_pct">60일 내</th><th class="r" data-field="d90_pct">90일 내</th><th class="r" data-field="cross90_pct">90일 내 교차구매</th></tr></thead>
+          <tbody data-draw="rp_cohort_body"></tbody>
+        </table>
+      </div>
+      <p class="cap" style="margin:12px 0 0">운영 시 Cafe24 주문을 가명 고객키 기준으로 집계해 적용. 현재 기준값: 토핑2 신규 고객 추가 구매 8.3%, 재구매까지 중간값 34일(2026-10-21 분석 자료).</p>
+    </div>
+  </section>
+
+  <section id="product" data-section hidden>
+    <h2>6. 상품 매출: 행사·비행사기간 비교</h2>
+    <p class="sub">비행사기간 매출 저점의 상승 여부를 상시 엔진(① 신규 유입, ② 재구매) 성과 지표로 활용.</p>
+
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_product" data-source="ins_product" id="ins-product"></div>
+
+    <div class="card" id="weekly-card">
+      <h3>주간 상품 매출 추이</h3>
+      <p class="cap">고객유형·채널·상품군 필터 반영. 주 시작일(월요일) 기준.</p>
+      <div class="chart" data-draw="ch_weekly" data-source="weekly" id="chart-weekly"></div>
+      <div class="legend"><span style="--c:#2563EB">비행사기간(상시)</span><span style="--c:#F87171">행사기간</span></div>
+    </div>
+
+    <div class="card" id="dim-card">
+      <div class="card-head">
+        <div><h3>기준별 매출 구성</h3><p class="cap">필터 적용 매출의 기준별 분포.</p></div>
+        <label>구분 기준
+          <select class="dash-select" data-filter="dim" aria-label="구분 기준">
+            <option value="channel">채널</option><option value="product">상품군</option><option value="cust">고객유형</option><option value="period">기간유형</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart" data-draw="ch_dim" data-source="bydim" id="chart-dim"></div>
+    </div>
+
+    <div class="card" id="product-detail-card">
+      <h3>상품군별 상세 매출</h3>
+      <p class="cap">기간·기간유형·고객유형·채널 필터 반영(월별 매출·전월 대비는 기간 필터 미반영). 행 선택 시 해당 상품군으로 화면 전체 필터 적용, 재선택 시 해제. 운영 시 Cafe24 상품코드(SKU) 단위로 확장.</p>
+      <div class="tw">
+        <table data-source="product_detail" data-row-key="product" id="product-detail-table">
+          <thead><tr data-draw="pd_head"></tr></thead>
+          <tbody data-draw="pd_body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" id="events-card">
+      <h3>행사·공구별 기간 매출</h3>
+      <p class="cap">행사 일정표(샘플) 기간 내 전체 매출 및 인플루언서 채널 매출. 운영 시 노션 행사 일정 기준 적용.</p>
+      <div class="tw">
+        <table data-source="events_rev" data-row-key="name" id="events-table">
+          <thead><tr><th data-field="name">행사명</th><th data-field="type">유형</th><th data-field="start">시작일</th><th data-field="end">종료일</th><th class="r" data-field="revenue">기간 매출</th><th class="r" data-field="infl_rev">인플루언서 채널 매출</th></tr></thead>
+          <tbody data-draw="ev_tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscription" data-section hidden>
+    <h2>7. 구독 매출 및 유지 현황</h2>
+    <p class="sub">구독 매출은 신규 유입 증가에 따른 후행 지표로 관리. 목표는 구글 시트 '목표' 탭의 구독 목표 기준(연 10억 기준 코어클럽 월 유료 이용자 약 1,400명 필요).</p>
+
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_sub" data-source="ins_sub" id="ins-sub"></div>
+
+    <div class="tiles" id="sub-tiles">
+      <div class="tile" id="sub-rev-tile"><p class="lab">최근 월 구독 매출</p><div class="val dash-skeleton" data-draw="s_rev" data-source="sub_kpi" data-field="sub_rev" data-row="0">—</div><p class="foot" data-draw="s_month">—</p></div>
+      <div class="tile" id="sub-attain-tile"><p class="lab">월 목표 대비 달성률</p><div class="val hl dash-skeleton" data-draw="s_attain" data-source="sub_kpi" data-field="attain_pct" data-row="0">—</div><p class="foot">월 목표 <span data-draw="s_target" data-source="sub_kpi" data-field="sub_target" data-row="0">—</span></p></div>
+      <div class="tile" id="sub-users-tile"><p class="lab">유료 이용자(코어클럽 + 마사지클럽)</p><div class="val dash-skeleton" data-draw="s_users" data-source="sub_kpi" data-field="users_total" data-row="0">—</div><p class="foot" data-draw="s_users_t" data-source="targets sub_kpi">—</p></div>
+    </div>
+
+    <div class="card" id="sub-chart-card">
+      <h3>월별 구독 매출 및 목표</h3>
+      <p class="cap">필터 미적용. 전체 구독 매출 기준.</p>
+      <div class="chart" data-draw="ch_sub" data-source="sub_monthly" id="chart-sub"></div>
+      <div class="legend"><span style="--c:#93C5FD">코어클럽</span><span style="--c:#2563EB">유료 마사지클럽</span><span class="dash" style="--c:#DC2626">월 목표</span></div>
+    </div>
+
+    <div class="card" id="sub-table-card">
+      <h3>구독 유지 지표</h3>
+      <p class="cap">4회차 이후 유지율이 높아지는 구조를 고려해 1→2회 재결제율과 4회차 도달률을 병행 관리. 운영 시 코어클럽 DB 가명 집계 데이터 적용.</p>
+      <div class="tw">
+        <table data-source="sub_metrics" data-row-key="month,product" id="sub-table">
+          <thead><tr><th data-field="month">월</th><th data-field="product">상품</th><th class="r" data-field="paying_users">유료 이용자</th><th class="r" data-field="new_subs">신규 가입</th><th class="r" data-field="renew_1to2_pct">1→2회 재결제율</th><th class="r" data-field="reach4_pct">4회차 도달률</th></tr></thead>
+          <tbody data-draw="sub_tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="leading" data-section hidden>
+    <h2>8. 선행 지표(후보)</h2>
+    <p class="sub">우선 육성 1순위(신규 고객 확보) 기준 후보 지표. 뷰릿 기존 관리 지표와 통합해 #3에서 확정 및 목표값 설정 예정.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_leading" data-source="ins_leading" id="ins-leading"></div>
+    <div class="grid2" id="lead-grid">
+      <div class="card" id="lead-new"><h3>주간 신규 구매 주문 수</h3><p class="cap">상품 매출 중 신규 고객 주문</p><div class="chart sm" data-draw="lead" data-metric="new_orders" data-source="leading_calc targets"></div></div>
+      <div class="card" id="lead-cac"><h3>신규 고객 획득 비용(Meta·Google)</h3><p class="cap">광고비 ÷ Meta·Google 채널 신규 주문 수</p><div class="chart sm" data-draw="lead" data-metric="cac" data-source="leading_calc targets"></div></div>
+      <div class="card" id="lead-option"><h3>옵션 추가 구매자 비율</h3><p class="cap">10만 원대 진입가 + 옵션 추가 구조 적용 시 핵심 지표</p><div class="chart sm" data-draw="lead" data-metric="option_attach_pct" data-source="leading_calc targets"></div></div>
+      <div class="card" id="lead-cvr"><h3>광고 유입 대비 첫 구매 전환율</h3><p class="cap">토핑2 광고용 상세페이지 개선 효과 측정 지표</p><div class="chart sm" data-draw="lead" data-metric="lp_cvr_pct" data-source="leading_calc targets"></div></div>
+    </div>
+  </section>
+
+  <section id="definitions" data-section hidden>
+    <h2>9. 데이터 정의</h2>
+    <p class="sub">매출 구분 태그 규칙 초안. #2 상시 매출 정의와 함께 확정 예정.</p>
+    <div class="ins dash-skeleton" data-draw="insight" data-ins="ins_defs" data-source="ins_defs" id="ins-defs"></div>
+    <div class="card" id="rules-card">
+      <h3>태그 규칙(초안)</h3>
+      <div class="tw"><table class="defs">
+        <thead><tr><th>태그</th><th>초안 규칙</th><th>결정 필요 사항</th></tr></thead>
+        <tbody>
+          <tr><td>매출유형</td><td>코어클럽·데이코어·유료 마사지클럽 수강권 상품코드는 구독, 그 외는 상품</td><td>제품 + 구독권 결합 패키지의 매출 배분 방식</td></tr>
+          <tr><td>기간유형</td><td>주문일이 행사·공구 일정표의 시작~종료일 범위 내이면 행사, 그 외는 비행사. 구독은 기간 구분 없음</td><td>날짜 기준과 유입 경로(공구 쿠폰·링크) 기준 중 적용 기준</td></tr>
+          <tr><td>고객유형</td><td>Cafe24 회원 최초 주문은 신규(02 자료 first_order 정의와 동일). 구독은 첫 결제 신규, 이후 재구독</td><td>신규 판단 기간(전체 이력 또는 최근 12개월), 비회원 주문 처리</td></tr>
+          <tr><td>채널</td><td>GA4 거래(주문번호)의 소스·매체 기준 Meta, Google, 인플루언서(공구 링크·UTM), 오가닉·기타로 분류</td><td>주문번호 미매칭 주문 처리, Meta·Google 자체 집계 전환과의 차이 처리</td></tr>
+          <tr><td>상품군</td><td>상품 정보 시트의 상품코드별 상품군 매핑</td><td>뷰릿 상품 라인업·정가·행사가 시트 수령 후 확정</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card" id="sources-card">
+      <h3>데이터 소스(운영 기준)</h3>
+      <div class="tw"><table class="defs">
+        <thead><tr><th>데이터</th><th>출처</th><th>갱신 주기</th></tr></thead>
+        <tbody>
+          <tr><td>목표·행사 일정·상품 정보</td><td>구글 시트(수기 입력)</td><td>변경 시</td></tr>
+          <tr><td>주문·매출</td><td>Cafe24 데이터 가명 처리 후 일 단위 집계</td><td>초안 주 1회, 2027년 1월부터 일 1회 자동</td></tr>
+          <tr><td>구독 유지 지표</td><td>코어클럽 DB(AWS) 집계·가명 추출</td><td>주 1회</td></tr>
+          <tr><td>광고비·광고 성과</td><td>Meta, Google Ads</td><td>일 1회</td></tr>
+          <tr><td>유입·전환</td><td>GA4</td><td>일 1회</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap" style="margin:16px 0 0">개인정보(이름·연락처·주소·회원 ID) 미포함. 일 단위 태그별 집계 매출만 사용.</p>
+    </div>
+  </section>
+  </main>
+  <div class="cr-pop-host" data-draw="ad_pop" data-source="creatives ads_creative" aria-hidden="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/annual.js"></script>
+<script src="js/product.js"></script>
+<script src="js/funnel.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/overview2.js"></script>
+<script src="js/mn.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/ads2.js"></script>
+<script src="js/ins.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

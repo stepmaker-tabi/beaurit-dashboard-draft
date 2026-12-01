@@ -1,0 +1,13 @@
+creative_id,media_type,media_url,poster_url,aspect,headline,description
+M01,video,media/M01.mp4,media/M01_poster.jpg,9:16,,
+M02,image,media/M02.jpg,,4:5,,
+M03,carousel,media/M03_1.jpg|media/M03_2.jpg|media/M03_3.jpg,,1:1,,
+M04,video,media/M04.mp4,media/M04_poster.jpg,9:16,,
+M05,video,media/M05.mp4,media/M05_poster.jpg,9:16,,
+M06,image,media/M06.jpg,,4:5,,
+M07,video,media/M07.mp4,media/M07_poster.jpg,4:5,,
+M08,image,media/M08.jpg,,1:1,,
+G01,text,,,,뷰릿 공식몰 | 홈필라테스·마사지 토핑,[샘플 문구] 뷰릿 공식몰에서 토핑2 세트와 홈필라테스 세트를 확인하세요.
+G02,text,,,,홈필라테스 세트 | 뷰릿,"[샘플 문구] 집에서 하는 필라테스 루틴, 홈필라테스 세트 구성 보기."
+G03,image,media/G03.jpg,,1:1,,
+G04,video,media/G04.mp4,media/G04_poster.jpg,16:9,,

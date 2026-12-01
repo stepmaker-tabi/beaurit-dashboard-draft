@@ -1,0 +1,10 @@
+{
+  "name": "beaurit-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "뷰릿 2027 매출 트래킹 대시보드 (정적 + Vercel Functions)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
